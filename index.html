@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>LOTç®¡çã·ã¹ãã </title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --card: #1a1a22;
+    --accent: #2a2a36;
+    --highlight: #6c5ce7;
+    --green: #00cec9;
+    --text: #f0f0f5;
+    --muted: #6b6b80;
+    --input-bg: #13131a;
+    --border: #2a2a36;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Yu Gothic UI', 'Meiryo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    user-select: none;
+  }
+
+  /* ===== ã¬ã¤ã¢ã¦ã ===== */
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px;
+    min-height: 100vh;
+  }
+
+  /* ===== ãããã¼ ===== */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--highlight);
+  }
+  .header .subtitle {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ===== è³éã»ã¯ã·ã§ã³ ===== */
+  .capital-section {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+  .capital-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .capital-row label {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .capital-input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 700;
+    padding: 8px 12px;
+    text-align: right;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .capital-input:focus { border-color: var(--highlight); }
+  .currency-label {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ===== ãªã¹ã¯ã»æåã»ã¯ã·ã§ã³ ===== */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .setting-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+  .setting-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .setting-value {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .risk-value { color: #a29bfe; }
+  .sl-value { color: #fdcb6e; }
+
+  .slider-wrap {
+    position: relative;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--accent);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .risk-slider::-webkit-slider-thumb { background: #a29bfe; }
+  .sl-slider::-webkit-slider-thumb { background: #fdcb6e; }
+
+  .setting-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .setting-num-input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-size: 13px;
+    padding: 5px 8px;
+    text-align: center;
+    outline: none;
+  }
+  .setting-num-input:focus { border-color: var(--highlight); }
+
+  /* ===== éè²¨ãã¢é¸æ ===== */
+  .pair-section {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+  .pair-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .pair-header-title {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pair-manage-btn {
+    font-size: 11px;
+    background: var(--accent);
+    color: var(--muted);
+    border: none;
+    border-radius: 5px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .pair-manage-btn:hover { color: var(--text); background: var(--highlight); }
+  .pair-manage-btn.active { background: var(--highlight); color: #fff; }
+
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .pair-btn {
+    position: relative;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+  }
+  .pair-btn:hover { border-color: var(--highlight); }
+  .pair-btn.selected {
+    background: var(--highlight);
+    border-color: var(--highlight);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(108,92,231,.35);
+  }
+  .pair-btn .delete-x {
+    display: none;
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    background: #ff7675;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .pair-btn.delete-mode .delete-x { display: block; }
+
+  /* è¿½å ãã¿ã³ */
+  .add-pair-row {
+    display: none;
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .add-pair-row.show { display: flex; }
+  .add-pair-input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 12px;
+    padding: 6px 10px;
+    outline: none;
+    text-transform: uppercase;
+  }
+  .add-pair-submit {
+    background: var(--green);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ===== çµæè¡¨ç¤º ===== */
+  .result-section {
+    background: linear-gradient(135deg, #1a1a24, #1e1e2e);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--highlight);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .result-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .result-lot {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1.1;
+  }
+  .result-lot .unit {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+  .result-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .result-detail-item {
+    background: var(--input-bg);
+    border-radius: 8px;
+    padding: 8px 4px;
+  }
+  .result-detail-label {
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .result-detail-value {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .loss-amount { color: #ff7675; }
+  .pip-value-display { color: #fdcb6e; }
+  .units-display { color: #74b9ff; }
+
+  /* ===== ã¯ã¤ãã¯ãªã¹ã¯ãã¿ã³ ===== */
+  .quick-risk {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .quick-risk-btn {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 0;
+    cursor: pointer;
+    transition: all .15s;
+    text-align: center;
+  }
+  .quick-risk-btn:hover { border-color: var(--highlight); color: var(--text); }
+  .quick-risk-btn.active { background: var(--highlight); color: #fff; border-color: var(--highlight); }
+
+  /* ===== æå ±ã»ã¯ã·ã§ã³ ===== */
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--card);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+  .info-item {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .info-item span { color: var(--text); font-weight: 600; }
+
+  /* ===== ã¢ã¼ãã« ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid var(--border);
+  }
+  .modal h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--highlight);
+  }
+  .modal-pair-list {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .modal-pair-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-pair-item:last-child { border-bottom: none; }
+  .modal-delete-btn {
+    background: #ff7675;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .modal-close-btn {
+    width: 100%;
+    margin-top: 12px;
+    background: var(--accent);
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* ===== ã¬ã¹ãã³ã·ã ===== */
+  @media (max-width: 360px) {
+    .pair-grid { grid-template-columns: repeat(2, 1fr); }
+    .result-lot { font-size: 30px; }
+  }
+  @media (min-width: 600px) {
+    .app { padding: 16px; }
+    .pair-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ===== ã¿ãåæ¿ ===== */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+    background: var(--card);
+    border-radius: 8px;
+    padding: 4px;
+    border: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab-btn.active {
+    background: var(--highlight);
+    color: #fff;
+  }
+
+  /* ===== å±¥æ­´ ===== */
+  .history-section {
+    display: none;
+  }
+  .history-section.show { display: block; }
+  .history-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .history-pair {
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .history-lot {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .history-meta {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .history-clear-btn {
+    background: var(--accent);
+    color: var(--muted);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .no-history {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+  }
+
+  /* ===== ä¿å­ãã¿ã³ ===== */
+  .save-btn {
+    width: 100%;
+    background: var(--green);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    margin-bottom: 10px;
+  }
+  .save-btn:hover { opacity: .9; transform: scale(.98); }
+
+  /* ===== è¨¼å¸ä¼ç¤¾è¨­å® ===== */
+  .broker-section {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+  .broker-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .broker-presets {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .broker-preset-btn {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 2px;
+    cursor: pointer;
+    transition: all .15s;
+    text-align: center;
+  }
+  .broker-preset-btn:hover { border-color: var(--highlight); color: var(--text); }
+  .broker-preset-btn.active { background: var(--accent); color: #fff; border-color: var(--highlight); }
+  .broker-preset-btn .preset-label {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .broker-preset-btn.active .preset-label { color: #a29bfe; }
+  .broker-custom-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .broker-custom-input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 10px;
+    text-align: right;
+    outline: none;
+  }
+  .broker-custom-input:focus { border-color: var(--highlight); }
+  .broker-unit-label {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ã¹ã¯ã­ã¼ã«ãã¼ */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ãããã¼ -->
+  <div class="header">
+    <div>
+      <h1>LOT MANAGER</h1>
+      <div class="subtitle">ãã¸ã·ã§ã³ãµã¤ãºè¨ç®</div>
+    </div>
+    <div style="text-align:right">
+      <div class="subtitle" id="clock"></div>
+    </div>
+  </div>
+
+  <!-- ã¿ã -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('calc')">è¨ç®</button>
+    <button class="tab-btn" onclick="switchTab('history')">å±¥æ­´</button>
+  </div>
+
+  <!-- è¨ç®ã¿ã -->
+  <div id="calc-tab">
+    <!-- è³é -->
+    <div class="capital-section">
+      <div class="capital-row">
+        <label>è³é</label>
+        <input type="text" class="capital-input" id="capital" value="1,000,000" inputmode="numeric">
+        <span class="currency-label">JPY</span>
+      </div>
+    </div>
+
+    <!-- éè²¨ãã¢ -->
+    <div class="pair-section">
+      <div class="pair-header">
+        <span class="pair-header-title">éè²¨ãã¢é¸æ</span>
+        <div style="display:flex;gap:4px;">
+          <button class="pair-manage-btn" id="add-btn" onclick="toggleAddPair()">+ è¿½å </button>
+          <button class="pair-manage-btn" id="edit-btn" onclick="toggleDeleteMode()">ç·¨é</button>
+        </div>
+      </div>
+      <div class="pair-grid" id="pair-grid"></div>
+      <div class="add-pair-row" id="add-pair-row">
+        <input type="text" class="add-pair-input" id="add-pair-input" placeholder="ä¾: GBPJPY" maxlength="10">
+        <button class="add-pair-submit" onclick="addPair()">è¿½å </button>
+      </div>
+    </div>
+
+    <!-- ãªã¹ã¯ã»æå -->
+    <div class="settings-grid">
+      <div class="setting-card">
+        <div class="setting-label">ãªã¹ã¯è¨±å®¹åº¦</div>
+        <div class="setting-value risk-value" id="risk-display">2.0%</div>
+        <div class="slider-wrap">
+          <input type="range" class="risk-slider" id="risk-slider" min="0.1" max="10" step="0.1" value="2">
+        </div>
+        <div class="setting-input-row">
+          <input type="text" class="setting-num-input" id="risk-input" value="2.0" inputmode="decimal">
+          <span style="font-size:12px;color:var(--muted)">%</span>
+        </div>
+      </div>
+      <div class="setting-card">
+        <div class="setting-label">æåãå¹</div>
+        <div class="setting-value sl-value" id="sl-display">20 pips</div>
+        <div class="slider-wrap">
+          <input type="range" class="sl-slider" id="sl-slider" min="1" max="500" step="1" value="20">
+        </div>
+        <div class="setting-input-row">
+          <input type="text" class="setting-num-input" id="sl-input" value="20" inputmode="numeric">
+          <span style="font-size:12px;color:var(--muted)">pips</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ã¯ã¤ãã¯ãªã¹ã¯ -->
+    <div class="quick-risk">
+      <button class="quick-risk-btn" onclick="setRisk(0.5)">0.5%</button>
+      <button class="quick-risk-btn" onclick="setRisk(1)">1%</button>
+      <button class="quick-risk-btn active" onclick="setRisk(2)">2%</button>
+      <button class="quick-risk-btn" onclick="setRisk(3)">3%</button>
+      <button class="quick-risk-btn" onclick="setRisk(5)">5%</button>
+    </div>
+
+    <!-- çµæ -->
+    <div class="result-section">
+      <div class="result-label">æ¨å¥¨ã­ããæ°</div>
+      <div class="result-lot" id="result-lot">0.00<span class="unit">LOT</span></div>
+      <div class="result-details">
+        <div class="result-detail-item">
+          <div class="result-detail-label">æå¤§æå¤±é¡</div>
+          <div class="result-detail-value loss-amount" id="loss-amount">Â¥0</div>
+        </div>
+        <div class="result-detail-item">
+          <div class="result-detail-label">1pipæç</div>
+          <div class="result-detail-value pip-value-display" id="pip-value-display">Â¥0</div>
+        </div>
+        <div class="result-detail-item">
+          <div class="result-detail-label">éè²¨æ°é</div>
+          <div class="result-detail-value units-display" id="units-display">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- è¨é²ãã¿ã³ -->
+    <button class="save-btn" onclick="saveToHistory()">ãã®è¨ç®ãè¨é²ãã</button>
+
+    <!-- è¨¼å¸ä¼ç¤¾è¨­å®ï¼1Lotãããã®éè²¨ææ°ï¼ -->
+    <div class="broker-section">
+      <div class="broker-label">1ã­ãããããã®éè²¨ææ°ï¼è¨¼å¸ä¼ç¤¾ã«åããã¦è¨­å®ï¼</div>
+      <div class="broker-presets">
+        <button class="broker-preset-btn active" onclick="setBrokerLot(100000)">
+          100,000<span class="preset-label">æµ·å¤æ¨æº</span>
+        </button>
+        <button class="broker-preset-btn" onclick="setBrokerLot(10000)">
+          10,000<span class="preset-label">å½åæ¨æº</span>
+        </button>
+        <button class="broker-preset-btn" onclick="setBrokerLot(1000)">
+          1,000<span class="preset-label">ãã</span>
+        </button>
+        <button class="broker-preset-btn" onclick="setBrokerLot(1)">
+          1<span class="preset-label">éè²¨åä½</span>
+        </button>
+      </div>
+      <div class="broker-custom-row">
+        <span class="broker-unit-label">ã«ã¹ã¿ã :</span>
+        <input type="text" class="broker-custom-input" id="broker-lot-input" value="100,000" inputmode="numeric">
+        <span class="broker-unit-label">éè²¨ / 1Lot</span>
+      </div>
+    </div>
+
+    <!-- æå ±ãã¼ -->
+    <div class="info-bar">
+      <div class="info-item">é¸æ: <span id="info-pair">-</span></div>
+      <div class="info-item">1Lot = <span id="info-unit">100,000éè²¨</span></div>
+      <div class="info-item">pipåä½: <span id="info-pip">0.01</span></div>
+    </div>
+  </div>
+
+  <!-- å±¥æ­´ã¿ã -->
+  <div id="history-tab" class="history-section">
+    <button class="history-clear-btn" onclick="clearHistory()">å±¥æ­´ãã¯ãªã¢</button>
+    <div id="history-list"><div class="no-history">ã¾ã è¨é²ãããã¾ãã</div></div>
+  </div>
+</div>
+
+<script>
+// ===== ãã¼ã¿ =====
+const DEFAULT_PAIRS = [
+  { symbol: 'USDJPY',  pipSize: 0.01,  lotSize: 100000, pipValuePerLot: 1000 },
+  { symbol: 'EURJPY',  pipSize: 0.01,  lotSize: 100000, pipValuePerLot: 1000 },
+  { symbol: 'GBPJPY',  pipSize: 0.01,  lotSize: 100000, pipValuePerLot: 1000 },
+  { symbol: 'AUDJPY',  pipSize: 0.01,  lotSize: 100000, pipValuePerLot: 1000 },
+  { symbol: 'NZDJPY',  pipSize: 0.01,  lotSize: 100000, pipValuePerLot: 1000 },
+  { symbol: 'CADJPY',  pipSize: 0.01,  lotSize: 100000, pipValuePerLot: 1000 },
+  { symbol: 'CHFJPY',  pipSize: 0.01,  lotSize: 100000, pipValuePerLot: 1000 },
+  { symbol: 'EURUSD',  pipSize: 0.0001, lotSize: 100000, pipValuePerLot: 1490 },
+  { symbol: 'GBPUSD',  pipSize: 0.0001, lotSize: 100000, pipValuePerLot: 1490 },
+  { symbol: 'XAUUSD',  pipSize: 0.1,   lotSize: 100,    pipValuePerLot: 1490 },
+  { symbol: 'XAUEUR',  pipSize: 0.1,   lotSize: 100,    pipValuePerLot: 1610 },
+];
+
+let pairs = JSON.parse(localStorage.getItem('lot_pairs') || 'null') || DEFAULT_PAIRS.map(p => ({...p}));
+let selectedPair = pairs[0]?.symbol || '';
+let deleteMode = false;
+let history = JSON.parse(localStorage.getItem('lot_history') || '[]');
+let brokerLotSize = parseInt(localStorage.getItem('lot_broker_size') || '100000');
+
+// ããã©ã«ãå¤ã®èª­ã¿è¾¼ã¿
+let savedCapital = localStorage.getItem('lot_capital');
+let savedRisk = localStorage.getItem('lot_risk');
+let savedSL = localStorage.getItem('lot_sl');
+let savedSelectedPair = localStorage.getItem('lot_selected_pair');
+
+// ===== åæå =====
+function init() {
+  // ä¿å­æ¸ã¿ã®ããã©ã«ãå¤ãå¾©å
+  if (savedCapital) {
+    document.getElementById('capital').value = Number(savedCapital).toLocaleString();
+  }
+  if (savedRisk) {
+    document.getElementById('risk-slider').value = savedRisk;
+    document.getElementById('risk-input').value = parseFloat(savedRisk).toFixed(1);
+    updateRiskDisplay();
+  }
+  if (savedSL) {
+    document.getElementById('sl-slider').value = savedSL;
+    document.getElementById('sl-input').value = savedSL;
+    updateSLDisplay();
+  }
+  if (savedSelectedPair && pairs.find(p => p.symbol === savedSelectedPair)) {
+    selectedPair = savedSelectedPair;
+  }
+
+  // è¨¼å¸ä¼ç¤¾ã­ãããµã¤ãºå¾©å
+  initBrokerLot();
+
+  renderPairs();
+  selectPair(selectedPair);
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  document.getElementById('capital').addEventListener('input', function() {
+    formatCapital(this);
+    localStorage.setItem('lot_capital', this.value.replace(/[^\d]/g, ''));
+    calculate();
+  });
+
+  document.getElementById('broker-lot-input').addEventListener('input', function() {
+    let v = this.value.replace(/[^\d]/g, '');
+    if (v) {
+      this.value = Number(v).toLocaleString();
+      brokerLotSize = parseInt(v);
+      localStorage.setItem('lot_broker_size', brokerLotSize);
+      updateBrokerPresetButtons();
+      calculate();
+    }
+  });
+
+  document.getElementById('risk-slider').addEventListener('input', function() {
+    document.getElementById('risk-input').value = parseFloat(this.value).toFixed(1);
+    localStorage.setItem('lot_risk', this.value);
+    updateRiskDisplay();
+    calculate();
+  });
+
+  document.getElementById('sl-slider').addEventListener('input', function() {
+    document.getElementById('sl-input').value = this.value;
+    localStorage.setItem('lot_sl', this.value);
+    updateSLDisplay();
+    calculate();
+  });
+
+  document.getElementById('risk-input').addEventListener('input', function() {
+    let v = parseFloat(this.value);
+    if (!isNaN(v)) {
+      v = Math.max(0.1, Math.min(10, v));
+      document.getElementById('risk-slider').value = v;
+      localStorage.setItem('lot_risk', v);
+      updateRiskDisplay();
+      calculate();
+    }
+  });
+
+  document.getElementById('sl-input').addEventListener('input', function() {
+    let v = parseInt(this.value);
+    if (!isNaN(v)) {
+      v = Math.max(1, Math.min(500, v));
+      document.getElementById('sl-slider').value = v;
+      localStorage.setItem('lot_sl', v);
+      updateSLDisplay();
+      calculate();
+    }
+  });
+
+  document.getElementById('add-pair-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') addPair();
+  });
+
+  renderHistory();
+}
+
+// ===== è¨¼å¸ä¼ç¤¾ã­ãããµã¤ãº =====
+function initBrokerLot() {
+  document.getElementById('broker-lot-input').value = brokerLotSize.toLocaleString();
+  updateBrokerPresetButtons();
+}
+
+function setBrokerLot(size) {
+  brokerLotSize = size;
+  document.getElementById('broker-lot-input').value = size.toLocaleString();
+  localStorage.setItem('lot_broker_size', size);
+  updateBrokerPresetButtons();
+  calculate();
+}
+
+function updateBrokerPresetButtons() {
+  document.querySelectorAll('.broker-preset-btn').forEach(btn => {
+    const val = parseInt(btn.textContent.replace(/[^\d]/g, ''));
+    btn.classList.toggle('active', val === brokerLotSize);
+  });
+}
+
+// ===== æè¨ =====
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toLocaleDateString('ja-JP', {month:'short', day:'numeric'}) + ' ' +
+    now.toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'});
+}
+
+// ===== è³éãã©ã¼ããã =====
+function formatCapital(el) {
+  let v = el.value.replace(/[^\d]/g, '');
+  if (v) {
+    el.value = Number(v).toLocaleString();
+  }
+}
+function getCapital() {
+  return parseInt(document.getElementById('capital').value.replace(/[^\d]/g, '')) || 0;
+}
+
+// ===== ãªã¹ã¯ã»æåãæ´æ° =====
+function updateRiskDisplay() {
+  const v = parseFloat(document.getElementById('risk-slider').value);
+  document.getElementById('risk-display').textContent = v.toFixed(1) + '%';
+  updateQuickRiskButtons(v);
+}
+function updateSLDisplay() {
+  const v = parseInt(document.getElementById('sl-slider').value);
+  document.getElementById('sl-display').textContent = v + ' pips';
+}
+function setRisk(v) {
+  document.getElementById('risk-slider').value = v;
+  document.getElementById('risk-input').value = v.toFixed(1);
+  localStorage.setItem('lot_risk', v);
+  updateRiskDisplay();
+  calculate();
+}
+function updateQuickRiskButtons(v) {
+  document.querySelectorAll('.quick-risk-btn').forEach(btn => {
+    btn.classList.toggle('active', parseFloat(btn.textContent) === v);
+  });
+}
+
+// ===== éè²¨ãã¢ =====
+function renderPairs() {
+  const grid = document.getElementById('pair-grid');
+  grid.innerHTML = '';
+  pairs.forEach(p => {
+    const btn = document.createElement('div');
+    btn.className = 'pair-btn' + (p.symbol === selectedPair ? ' selected' : '') + (deleteMode ? ' delete-mode' : '');
+    btn.innerHTML = `
+      <span>${p.symbol}</span>
+      <span class="delete-x" onclick="event.stopPropagation();deletePair('${p.symbol}')">Ã</span>
+    `;
+    btn.addEventListener('click', () => {
+      if (!deleteMode) selectPair(p.symbol);
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function selectPair(symbol) {
+  selectedPair = symbol;
+  localStorage.setItem('lot_selected_pair', symbol);
+  renderPairs();
+  calculate();
+  const p = pairs.find(x => x.symbol === symbol);
+  if (p) {
+    document.getElementById('info-pair').textContent = p.symbol;
+    const isMetals = p.symbol.startsWith('XAU') || p.symbol.startsWith('XAG');
+    const displayLotSize = isMetals ? p.lotSize : brokerLotSize;
+    document.getElementById('info-unit').textContent = displayLotSize.toLocaleString() + (isMetals ? 'oz' : 'éè²¨');
+    document.getElementById('info-pip').textContent = p.pipSize;
+
+    // ã´ã¼ã«ãç³»ã®æåãå¹ã®ããã©ã«ããèª¿æ´
+    if (p.symbol.startsWith('XAU')) {
+      if (parseInt(document.getElementById('sl-slider').value) < 10) {
+        // ã´ã¼ã«ãã®pipåä½ãå¤§ããã®ã§ãã®ã¾ã¾
+      }
+    }
+  }
+}
+
+function toggleDeleteMode() {
+  deleteMode = !deleteMode;
+  document.getElementById('edit-btn').classList.toggle('active', deleteMode);
+  renderPairs();
+}
+
+function deletePair(symbol) {
+  if (pairs.length <= 1) return;
+  pairs = pairs.filter(p => p.symbol !== symbol);
+  savePairs();
+  if (selectedPair === symbol) {
+    selectedPair = pairs[0]?.symbol || '';
+    selectPair(selectedPair);
+  }
+  renderPairs();
+}
+
+function toggleAddPair() {
+  const row = document.getElementById('add-pair-row');
+  row.classList.toggle('show');
+  if (row.classList.contains('show')) {
+    document.getElementById('add-pair-input').focus();
+  }
+}
+
+function addPair() {
+  const input = document.getElementById('add-pair-input');
+  const symbol = input.value.trim().toUpperCase();
+  if (!symbol || pairs.find(p => p.symbol === symbol)) {
+    input.value = '';
+    return;
+  }
+
+  // èªåå¤å®
+  let pipSize = 0.0001;
+  let lotSize = 100000;
+  let pipValuePerLot = 1490; // USDç³»ããã©ã«ã
+
+  if (symbol.endsWith('JPY')) {
+    pipSize = 0.01;
+    pipValuePerLot = 1000;
+  }
+  if (symbol.startsWith('XAU')) {
+    pipSize = 0.1;
+    lotSize = 100;
+    pipValuePerLot = symbol.endsWith('JPY') ? 1000 : 1490;
+  }
+  if (symbol.startsWith('XAG')) {
+    pipSize = 0.01;
+    lotSize = 5000;
+    pipValuePerLot = symbol.endsWith('JPY') ? 5000 : 7450;
+  }
+
+  pairs.push({ symbol, pipSize, lotSize, pipValuePerLot });
+  savePairs();
+  input.value = '';
+  document.getElementById('add-pair-row').classList.remove('show');
+  selectPair(symbol);
+  renderPairs();
+}
+
+function savePairs() {
+  localStorage.setItem('lot_pairs', JSON.stringify(pairs));
+}
+
+// ===== è¨ç® =====
+function calculate() {
+  const capital = getCapital();
+  const risk = parseFloat(document.getElementById('risk-slider').value) / 100;
+  const slPips = parseInt(document.getElementById('sl-slider').value);
+  const p = pairs.find(x => x.symbol === selectedPair);
+
+  if (!p || !capital || !slPips) {
+    document.getElementById('result-lot').innerHTML = '0.00<span class="unit">LOT</span>';
+    document.getElementById('loss-amount').textContent = 'Â¥0';
+    document.getElementById('pip-value-display').textContent = 'Â¥0';
+    document.getElementById('units-display').textContent = '0';
+    return;
+  }
+
+  const maxLoss = capital * risk;
+  // è¨¼å¸ä¼ç¤¾ã®ã­ãããµã¤ãºã«åºã¥ãã¦pipæçãè¨ç®
+  // ããã©ã«ãã®pipValuePerLotã¯100,000éè²¨åºæºï¼ã´ã¼ã«ãã¯100ozåºæºï¼
+  const baseLotSize = p.lotSize; // ããã©ã«ãã®éè²¨ææ°
+  const effectiveLotSize = p.symbol.startsWith('XAU') || p.symbol.startsWith('XAG')
+    ? baseLotSize  // ã´ã¼ã«ãã»ã·ã«ãã¼ã¯ozåä½ãªã®ã§ãã®ã¾ã¾
+    : brokerLotSize; // FXã¯è¨¼å¸ä¼ç¤¾è¨­å®ãä½¿ã
+  const pipValue = p.pipValuePerLot * (effectiveLotSize / baseLotSize); // èª¿æ´å¾ã®1pipæç
+  const lotSize = maxLoss / (slPips * pipValue);
+  const roundedLot = Math.floor(lotSize * 100) / 100; // å°æ°ç¹2æ¡åãæ¨ã¦
+  const units = Math.round(roundedLot * effectiveLotSize);
+  const actualPipValue = roundedLot * pipValue;
+
+  document.getElementById('result-lot').innerHTML =
+    roundedLot.toFixed(2) + '<span class="unit">LOT</span>';
+  document.getElementById('loss-amount').textContent =
+    'Â¥' + Math.round(maxLoss).toLocaleString();
+  document.getElementById('pip-value-display').textContent =
+    'Â¥' + Math.round(actualPipValue).toLocaleString();
+  document.getElementById('units-display').textContent =
+    units.toLocaleString();
+}
+
+// ===== å±æ­´ =====
+function saveToHistory() {
+  const capital = getCapital();
+  const risk = parseFloat(document.getElementById('risk-slider').value);
+  const slPips = parseInt(document.getElementById('sl-slider').value);
+  const p = pairs.find(x => x.symbol === selectedPair);
+  if (!p) return;
+
+  const lotText = document.getElementById('result-lot').textContent.replace('LOT','').trim();
+
+  history.unshift({
+    time: new Date().toLocaleString('ja-JP'),
+    pair: selectedPair,
+    lot: lotText,
+    capital: capital,
+    risk: risk,
+    sl: slPips,
+  });
+
+  if (history.length > 50) history = history.slice(0, 50);
+  localStorage.setItem('lot_history', JSON.stringify(history));
+  renderHistory();
+
+  // ãã£ã¼ãããã¯
+  const btn = document.querySelector('.save-btn');
+  btn.textContent = 'è¨é²ãã¾ããï¼';
+  btn.style.background = '#0f3460';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.textContent = 'ãã®è¨ç®ãè¨é²ãã';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 1500);
+}
+
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  if (history.length === 0) {
+    list.innerHTML = '<div class="no-history">ã¾ã è¨é²ãããã¾ãã</div>';
+    return;
+  }
+  list.innerHTML = history.map(h => `
+    <div class="history-item">
+      <div>
+        <div class="history-pair">${h.pair}</div>
+        <div class="history-meta">${h.time} | Â¥${h.capital.toLocaleString()} | R:${h.risk}% | SL:${h.sl}pips</div>
+      </div>
+      <div class="history-lot">${h.lot} LOT</div>
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  history = [];
+  localStorage.setItem('lot_history', '[]');
+  renderHistory();
+}
+
+// ===== ã¿ã =====
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (tab === 'calc' && i === 0) || (tab === 'history' && i === 1));
+  });
+  document.getElementById('calc-tab').style.display = tab === 'calc' ? 'block' : 'none';
+  document.getElementById('history-tab').classList.toggle('show', tab === 'history');
+}
+
+// ===== èµ·å =====
+init();
+</script>
+</body>
+</html>
